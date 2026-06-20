@@ -1,0 +1,52 @@
+<div id="text"></div>
+
+<script>
+const text = document.getElementById("text");
+
+function choose(type) {
+
+    // сброс анимации текста (ВАЖНО)
+    text.classList.remove("show");
+    void text.offsetWidth;
+
+    if(type === "cheese") {
+        document.body.className = "cheese-bg";
+        text.innerHTML = "сыроежка 😊";
+        startFalling("🧀");
+        playSound("cheeseSound");
+    }
+
+    if(type === "sweet") {
+        document.body.className = "sweet-bg";
+        text.innerHTML = "сладкоежка 😊";
+        startFalling("🍰");
+        playSound("sweetSound");
+    }
+
+    text.classList.add("show");
+}
+
+/* звук */
+function playSound(id) {
+    const sound = document.getElementById(id);
+    sound.currentTime = 0;
+    sound.play();
+}
+
+/* падающие эмодзи */
+function startFalling(emoji) {
+    for(let i = 0; i < 15; i++) {
+        let el = document.createElement("div");
+        el.className = "fall";
+        el.innerHTML = emoji;
+
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (2 + Math.random() * 3) + "s";
+        el.style.fontSize = (20 + Math.random() * 20) + "px";
+
+        document.body.appendChild(el);
+
+        setTimeout(() => el.remove(), 5000);
+    }
+}
+</script>
